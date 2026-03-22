@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Checklist Tiles</title>
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#0b0f14;
+      --muted:#6b7280;
+      --tile-red:#b21f2d;
+      --tile-green:#1f8a4c;
+      --border:rgba(0,0,0,.10);
+      --shadow:0 10px 25px rgba(0,0,0,.15);
+      --radius:18px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+    }
+
+    header,main,.controls{max-width:1050px;margin:0 auto}
+    header{padding:20px 18px 10px}
+    h1{margin:0 0 6px;font-size:20px;font-weight:750}
+    .sub{margin:0;color:var(--muted);font-size:13px}
+
+    main{padding:14px 18px 28px;display:grid;gap:16px}
+
+    .group{
+      background:rgba(243,244,246,.7);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+
+    .group-header{
+      padding:14px;
+      border-bottom:1px solid rgba(0,0,0,.08);
+      display:flex;
+      justify-content:space-between;
+      align-items:baseline;
+    }
+
+    .group-title{margin:0;font-size:14px;font-weight:750}
+    .group-hint{margin:0;font-size:12px;color:var(--muted)}
+
+    .grid{
+      padding:14px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+      gap:12px;
+    }
+
+    .tile{position:relative;height:92px;perspective:900px}
+    .tile>button{
+      width:100%;height:100%;
+      border:0;background:transparent;
+      padding:0;cursor:pointer;
+      -webkit-tap-highlight-color:transparent;
+    }
+
+    .card{
+      position:absolute;inset:0;
+      border-radius:16px;
+      transform-style:preserve-3d;
+      transition:transform 220ms ease;
+    }
+
+    .tile[aria-checked="true"] .card{
+      transform:rotateY(180deg);
+    }
+
+    .face{
+      position:absolute;inset:0;
+      border-radius:16px;
+      backface-visibility:hidden;
+      border:1px solid rgba(0,0,0,.16);
+      box-shadow:0 8px 18px rgba(0,0,0,.12);
+      display:grid;
+      place-items:center;
+      text-align:center;
+      padding:10px;
+      user-select:none;
+    }
+
+    .front{
+      background:linear-gradient(160deg,rgba(0,0,0,.03),rgba(0,0,0,.01)),var(--tile-red);
+      color:#fff;
+    }
+    .back{
+      background:linear-gradient(160deg,rgba(0,0,0,.03),rgba(0,0,0,.01)),var(--tile-green);
+      transform:rotateY(180deg);
+      color:#fff;
+    }
+
+    .label{font-weight:750;font-size:14px}
+    .status{margin-top:6px;font-size:11px;opacity:.85}
+
+    .controls{
+      padding:0 18px 22px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    .controls button{
+      background:rgba(0,0,0,.05);
+      border:1px solid rgba(0,0,0,.12);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:12px;
+      font-size:13px;
+      font-weight:650;
+      cursor:pointer;
+    }
+    .controls .note{margin-left:auto;font-size:12px;color:var(--muted)}
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Checklist</h1>
+  <p class="sub">Tap or click a tile to tick (green). Tap again to untick (red).</p>
+</header>
+
+<main>
+  <section class="group">
+    <div class="group-header">
+      <h2 class="group-title">First Things</h2>
+      <p class="group-hint">Before unpacking</p>
+    </div>
+    <div class="grid">
+      <div class="tile" role="checkbox" aria-checked="false" data-id="check-train"><button><div class="card"><div class="face front"><div><div class="label">Check train times</div><div class="status">NOT TICKED</div></div></div><div class="face back"><div><div class="label">Check train times</div><div class="status">TICKED</div></div></div></div></button></div>
+    </div>
+  </section>
+
+  <section class="group">
+    <div class="group-header">
+      <h2 class="group-title">Pockets & Top</h2>
+      <p class="group-hint">Core items & top layer</p>
+    </div>
+    <div class="grid">
+      <div class="tile" role="checkbox" aria-checked="false" data-id="perfume"><button><div class="card"><div class="face front"><div><div class="label">Perfume</div><div class="status">NOT TICKED</div></div></div><div class="face back"><div><div class="label">Perfume</div><div class="status">TICKED</div></div></div></div></button></div>
+      <div class="tile" role="checkbox" aria-checked="false" data-id="gum"><button><div class="card"><div class="face front"><div><div class="label">Gum</div><div class="status">NOT TICKED</div></div></div><div class="face back"><div><div class="label">Gum</div><div class="status">TICKED</div></div></div></div></button></div>
+      <div class="tile" role="checkbox" aria-checked="false" data-id="wallet"><button><div class="card"><div class="face front"><div><div class="label">Wallet</div><div class="status">NOT TICKED</div></div></div><div class="face back"><div><div class="label">Wallet</div><div class="status">TICKED</div></div></div></div></button></div>
+      <div class="tile" role="checkbox" aria-checked="false" data-id="work-pass"><button><div class="card"><div class="face front"><div><div class="label">Work pass</div><div class="status">NOT TICKED</div></div></div><div class="face back"><div><div class="label">Work pass</div><div class="status">TICKED</div></div></div></div></button></div>
+      <div class="tile" role="checkbox" aria-checked="false" data-id="jumper"><button><div class="card"><div class="face front"><div><div class="label">Jumper</div><div class="status">NOT TICKED</div></div></div><div class="face back"><div><div class="label">Jumper</div><div class="status">TICKED</div></div></div></div></button></div>
+    </div>
+  </section>
+
+  <section class="group">
+    <div class="group-header">
+      <h2 class="group-title">Snacks & Drinks</h2>
+      <p class="group-hint">Yoghurt, treats, green tea</p>
+    </div>
+    <div class="grid">
+      <div class="tile" role="checkbox" aria-checked="false" data-id="dark-choc"><button><div class="card"><div class="face front"><div><div class="label">Dark chocolate</div><div class="status">NOT TICKED</div></div></div><div class="face back"><div><div class="label">Dark chocolate</div><div class="status">TICKED</div></div></div></div></button></div>
+      <div class="tile" role="checkbox" aria-checked="false" data-id="nuts"><button><div class="card"><div class="face front"><div><div class="label">Nuts</div><div class="status">NOT TICKED</div></div></div><div class="face back"><div><div class="label">Nuts</div><div class="status">TICKED</div></div></div></div></button></div>
+      <div class="tile" role="checkbox" aria-checked="false" data-id="dried-fruit"><button><div class="card"><div class="face front"><div><div class="label">Dried fruit</div><div class="status">NOT TICKED</div></div></div><div class="face back"><div><div class="label">Dried fruit</div><div class="status">TICKED</div></div></div></div></button></div>
+      <div class="tile" role="checkbox" aria-checked="false" data-id="yoghurt"><button><div class="card"><div class="face front"><div><div class="label">Yoghurt</div><div class="status">NOT TICKED</div></div></div><div class="face back"><div><div class="label">Yoghurt</div><div class="status">TICKED</div></div></div></div></button></div>
+      <div class="tile" role="checkbox" aria-checked="false" data-id="green-tea"><button><div class="card"><div class="face front"><div><div class="label">Green tea</div><div class="status">NOT TICKED</div></div></div><div class="face back"><div><div class="label">Green tea</div><div class="status">TICKED</div></div></div></div></button></div>
+    </div>
+  </section>
+
+  <section class="group">
+    <div class="group-header">
+      <h2 class="group-title">Bag</h2>
+      <p class="group-hint">Devices & study materials</p>
+    </div>
+    <div class="grid">
+      <div class="tile" role="checkbox" aria-checked="false" data-id="headphones"><button><div class="card"><div class="face front"><div><div class="label">Headphones</div><div class="status">NOT TICKED</div></div></div><div class="face back"><div><div class="label">Headphones</div><div class="status">TICKED</div></div></div></div></button></div>
+      <div class="tile" role="checkbox" aria-checked="false" data-id="earbuds"><button><div class="card"><div class="face front"><div><div class="label">Earbuds</div><div class="status">NOT TICKED</div></div></div><div class="face back"><div><div class="label">Earbuds</div><div class="status">TICKED</div></div></div></div></button></div>
+      <div class="tile" role="checkbox" aria-checked="false" data-id="laptop"><button><div class="card"><div class="face front"><div><div class="label">Laptop</div><div class="status">NOT TICKED</div></div></div><div class="face back"><div><div class="label">Laptop</div><div class="status">TICKED</div></div></div></div></button></div>
+      <div class="tile" role="checkbox" aria-checked="false" data-id="laptop-stand"><button><div class="card"><div class="face front"><div><div class="label">Laptop Stand</div><div class="status">NOT TICKED</div></div></div><div class="face back"><div><div class="label">Laptop Stand</div><div class="status">TICKED</div></div></div></div></button></div>
+      <div class="tile" role="checkbox" aria-checked="false" data-id="notepad"><button><div class="card"><div class="face front"><div><div class="label">Notepad</div><div class="status">NOT TICKED</div></div></div><div class="face back"><div><div class="label">Notepad</div><div class="status">TICKED</div></div></div></div></button></div>
+      <div class="tile" role="checkbox" aria-checked="false" data-id="jp-book"><button><div class="card"><div class="face front"><div><div class="label">JP Book</div><div class="status">NOT TICKED</div></div></div><div class="face back"><div><div class="label">JP Book</div><div class="status">TICKED</div></div></div></div></button></div>
+      <div class="tile" role="checkbox" aria-checked="false" data-id="jp-txtbk"><button><div class="card"><div class="face front"><div><div class="label">JP TxtBk</div><div class="status">NOT TICKED</div></div></div><div class="face back"><div><div class="label">JP TxtBk</div><div class="status">TICKED</div></div></div></div></button></div>
+      <div class="tile" role="checkbox" aria-checked="false" data-id="sync-anki"><button><div class="card"><div class="face front"><div><div class="label">Sync Anki</div><div class="status">NOT TICKED</div></div></div><div class="face back"><div><div class="label">Sync Anki</div><div class="status">TICKED</div></div></div></div></button></div>
+      <div class="tile" role="checkbox" aria-checked="false" data-id="pen"><button><div class="card"><div class="face front"><div><div class="label">Pen</div><div class="status">NOT TICKED</div></div></div><div class="face back"><div><div class="label">Pen</div><div class="status">TICKED</div></div></div></div></button></div>
+    </div>
+  </section>
+
+  <section class="group">
+    <div class="group-header">
+      <h2 class="group-title">Last checks</h2>
+      <p class="group-hint">Just before leaving</p>
+    </div>
+    <div class="grid">
+      <div class="tile" role="checkbox" aria-checked="false" data-id="gloves"><button><div class="card"><div class="face front"><div><div class="label">Gloves</div><div class="status">NOT TICKED</div></div></div><div class="face back"><div><div class="label">Gloves</div><div class="status">TICKED</div></div></div></div></button></div>
+      <div class="tile" role="checkbox" aria-checked="false" data-id="umbrella"><button><div class="card"><div class="face front"><div><div class="label">Umbrella</div><div class="status">NOT TICKED</div></div></div><div class="face back"><div><div class="label">Umbrella</div><div class="status">TICKED</div></div></div></div></button></div>
+      <div class="tile" role="checkbox" aria-checked="false" data-id="keys"><button><div class="card"><div class="face front"><div><div class="label">Keys</div><div class="status">NOT TICKED</div></div></div><div class="face back"><div><div class="label">Keys</div><div class="status">TICKED</div></div></div></div></button></div>
+    </div>
+  </section>
+</main>
+
+<div class="controls">
+  <button id="clear-all-btn">Clear all</button>
+</div>
+
+<script>
+  const STORAGE_KEY="tileChecklist_v4";
+  const tiles=[...document.querySelectorAll(".tile")];
+  let state={};
+
+  try{state=JSON.parse(localStorage.getItem(STORAGE_KEY))||{}}catch{}
+
+  function setTile(tile,checked){
+    tile.setAttribute("aria-checked",checked);
+    state[tile.dataset.id]=checked;
+  }
+
+  tiles.forEach(tile=>{
+    setTile(tile,!!state[tile.dataset.id]);
+    const btn=tile.querySelector("button");
+
+    const toggle=()=>{
+      const checked=tile.getAttribute("aria-checked")==="true";
+      setTile(tile,!checked);
+      localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
+    };
+
+    btn.addEventListener("click",toggle);
+    btn.addEventListener("touchstart",e=>{
+      e.preventDefault();
+      toggle();
+    },{passive:false});
+  });
+
+  document.getElementById("clear-all-btn").addEventListener("click",()=>{
+    tiles.forEach(tile=>setTile(tile,false));
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
+  });
+</script>
+
+</body>
+</html>
